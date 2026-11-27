@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E-Market Brasil: compre com consciência</title>
+<meta name="description" content="Protótipo de e-commerce com Trava da Necessidade no checkout e Logística Verde.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🌱%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#12251c;--g:#1d6b4a;--gd:#124634;--mint:#e8f1ec;--paper:#f7faf8;--sun:#f2c230;--kraft:#b98a5a;--red:#c4472f;--line:#cfdcd4}
+*{box-sizing:border-box;margin:0}
+body{font:16px/1.55 Figtree,system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+h1,h2,h3{font-family:'Bricolage Grotesque',Georgia,sans-serif;line-height:1.1}
+button{font:inherit;cursor:pointer;border:0}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;background:var(--gd);color:#fff;position:sticky;top:0;z-index:5}
+header b{font:800 1.3rem 'Bricolage Grotesque',sans-serif}
+.cartbtn{background:var(--sun);color:var(--ink);padding:9px 16px;border-radius:99px;font-weight:600}
+.hero{padding:44px 20px 36px;background:var(--mint);border-bottom:1px solid var(--line)}
+.hero>div{max-width:900px;margin:auto}
+.hero h1{font-size:clamp(2rem,6vw,3.6rem);max-width:15ch}
+.hero p{max-width:52ch;margin-top:14px;font-size:1.1rem}
+.rules{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.rules span{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 14px;font-size:.92rem}
+main{max-width:1000px;margin:auto;padding:28px 20px}
+h2{font-size:1.7rem;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:6px 18px 6px 18px;overflow:hidden;display:flex;flex-direction:column}
+.pic{font-size:3.6rem;text-align:center;padding:22px;background:var(--mint)}
+.card div.b{padding:14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{font-size:1.05rem}
+.tag{font-size:.8rem;color:var(--g);font-weight:600}
+.price{font-weight:600;font-size:1.15rem;margin-top:auto}
+.add{background:var(--g);color:#fff;padding:10px;border-radius:10px;font-weight:600}
+.add:hover{background:var(--gd)}
+.dossie{margin-top:36px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
+.dossie p{max-width:60ch}
+.ov{position:fixed;inset:0;background:rgba(18,37,28,.55);display:none;z-index:10;justify-content:flex-end}
+.ov.on{display:flex}
+.panel{background:#fff;width:min(440px,100%);height:100%;overflow:auto;padding:20px;display:flex;flex-direction:column;gap:12px;animation:in .25s ease-out}
+@keyframes in{from{transform:translateX(30px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.panel{animation:none}}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.qty button{width:28px;height:28px;border-radius:8px;background:var(--mint)}
+.x{align-self:flex-end;background:none;font-size:1.5rem}
+.primary{background:var(--g);color:#fff;padding:13px;border-radius:12px;font-weight:600;width:100%}
+.primary:disabled{background:#9ab5a8;cursor:not-allowed}
+.ghost{background:var(--mint);padding:12px;border-radius:12px;width:100%;font-weight:600}
+.lock{font-size:3rem;text-align:center}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:6px}
+legend{font-weight:600;padding:0 6px}
+label.opt{display:flex;gap:10px;align-items:flex-start;padding:8px;border-radius:10px;border:1px solid var(--line);cursor:pointer}
+label.opt:has(input:checked){background:var(--mint);border-color:var(--g)}
+.res{padding:12px;border-radius:12px;font-weight:600}
+.ok{background:#d8efe1}.mid{background:#fbefc2}.bad{background:#f6d6cf}
+.note{font-size:.9rem;color:#46594e}
+.total{font:800 1.4rem 'Bricolage Grotesque',sans-serif}
+footer{text-align:center;padding:26px 20px;color:#46594e;font-size:.9rem}
+</style>
+</head>
+<body>
+<header><b>🌱 E-Market Brasil</b><button class="cartbtn" id="cb" onclick="openCart()">Carrinho (0)</button></header>
+
+<section class="hero"><div>
+<h1>Compre o que precisa, do jeito que pesa menos.</h1>
+<p>Antes de pagar, três perguntas ajudam você a decidir com calma. Depois, escolha embalagem e frete que geram menos resíduos e menos emissões.</p>
+<div class="rules"><span>🔒 Trava da Necessidade no checkout</span><span>📦 Embalagem sustentável</span><span>🚚 Frete consolidado</span></div>
+</div></section>
+
+<main>
+<h2>Produtos</h2>
+<div class="grid" id="grid"></div>
+<section class="dossie">
+<h2>Dossiê do Impulso (demonstração)</h2>
+<p id="stats">Aqui aparece quantas compras foram repensadas neste navegador.</p>
+<p class="note" style="margin-top:8px">Compras por impulso geram devoluções, e devoluções geram resíduos plásticos na logística reversa. A Trava da Necessidade ataca o problema antes do pagamento.</p>
+</section>
+</main>
+<footer>Protótipo educacional do Programa Jovem Aprendiz. Nenhum pedido ou pagamento real é processado.</footer>
+
+<div class="ov" id="ov" onclick="if(event.target===this)closeAll()"><div class="panel" id="panel" role="dialog" aria-modal="true"></div></div>
+
+<script>
+const P=[
+{id:1,n:"Garrafa térmica de inox",e:"🧴",p:89.9,t:"Dura anos e substitui descartáveis"},
+{id:2,n:"Camiseta de algodão orgânico",e:"👕",p:69.9,t:"Feita com menos água"},
+{id:3,n:"Mochila de material reciclado",e:"🎒",p:149.9,t:"Garrafas PET viram tecido"},
+{id:4,n:"Kit de talheres de bambu",e:"🥢",p:34.9,t:"Leve para a marmita"},
+{id:5,n:"Caderno de papel reciclado",e:"📓",p:24.9,t:"Papel 100% reciclado"},
+{id:6,n:"Luminária solar de jardim",e:"💡",p:79.9,t:"Sem gastar energia da rede"},
+{id:7,n:"Fone de ouvido Bluetooth",e:"🎧",p:199.9,t:"Eletrônico: confira se precisa"},
+{id:8,n:"Smartwatch esportivo",e:"⌚",p:349.9,t:"Eletrônico: pense com calma"}];
+const PACK={std:{n:"Padrão (plástico bolha e fita)",pr:0,co2:0.6},eco:{n:"Sustentável (papelão e papel kraft reciclados, sem plástico)",pr:3,co2:0.1}};
+const SHIP={exp:{n:"Entrega expressa em 1 a 2 dias",pr:24.9,co2:3.2},verde:{n:"Frete consolidado verde em até 7 dias (agrupa pedidos da sua região)",pr:9.9,co2:0.9}};
+const R=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const $=s=>document.querySelector(s);
+const ld=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
+const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let cart=ld("em_cart",{}),stats=ld("em_stats",{repensadas:0,conscientes:0}),A={},pack="eco",ship="verde";
+
+function items(){return Object.keys(cart).map(id=>({...P.find(p=>p.id==id),q:cart[id]}))}
+function sub(){return items().reduce((s,i)=>s+i.p*i.q,0)}
+function count(){return Object.values(cart).reduce((a,b)=>a+b,0)}
+function save(){sv("em_cart",cart);sv("em_stats",stats);upd()}
+function upd(){
+ $("#cb").textContent="Carrinho ("+count()+")";
+ $("#stats").textContent=stats.repensadas+" compra(s) repensada(s) e "+stats.conscientes+" compra(s) concluída(s) com consciência neste navegador.";
+}
+function grid(){
+ $("#grid").innerHTML=P.map(p=>`<article class="card"><div class="pic" aria-hidden="true">${p.e}</div><div class="b"><h3>${p.n}</h3><span class="tag">${p.t}</span><span class="price">${R(p.p)}</span><button class="add" onclick="add(${p.id})">Adicionar ao carrinho</button></div></article>`).join("");
+}
+function add(id){cart[id]=(cart[id]||0)+1;save();flash()}
+function flash(){const b=$("#cb");b.textContent="Adicionado! ("+count()+")";setTimeout(upd,900)}
+function chg(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];save();cartView()}
+function show(h){$("#panel").innerHTML='<button class="x" onclick="closeAll()" aria-label="Fechar">×</button>'+h;$("#ov").classList.add("on")}
+function closeAll(){$("#ov").classList.remove("on")}
+function openCart(){cartView()}
+
+function cartView(){
+ const it=items();
+ if(!it.length){show('<h2>Seu carrinho está vazio</h2><p>Escolha um produto para começar.</p><button class="ghost" onclick="closeAll()">Ver produtos</button>');return}
+ show('<h2>Seu carrinho</h2>'+it.map(i=>`<div class="row"><span>${i.e} ${i.n}<br><b>${R(i.p*i.q)}</b></span><span class="qty"><button onclick="chg(${i.id},-1)" aria-label="Menos">−</button> ${i.q} <button onclick="chg(${i.id},1)" aria-label="Mais">+</button></span></div>`).join('')+`<p class="total">Subtotal: ${R(sub())}</p><button class="primary" onclick="step1()">Finalizar compra</button>`);
+}
+
+const Q=[["q1","Eu realmente preciso disso?"],["q2","Cabe no meu orçamento, sem criar dívidas?"],["q3","Vou usar no meu dia a dia?"]];
+function step1(){
+ show(`<div class="lock" id="lk">🔒</div><h2>Trava da Necessidade</h2><p>Responda com sinceridade. A trava só abre quando você tem certeza.</p>`+
+ Q.map(([k,t])=>`<fieldset><legend>${t}</legend>`+[["2","Sim"],["1","Talvez"],["0","Não"]].map(([v,l])=>`<label class="opt"><input type="radio" name="${k}" value="${v}" ${A[k]==v?"checked":""} onchange="A.${k}=this.value;lk()">${l}</label>`).join("")+`</fieldset>`).join("")+
+ `<button class="primary" id="go" onclick="trava()">Ver resultado</button>`);lk();
+}
+function lk(){const d=Q.every(([k])=>A[k]!==undefined);$("#go").disabled=!d;if(d)$("#lk").textContent=Q.every(([k])=>A[k]==2)?"🔓":"🔒"}
+function trava(){
+ const s=Q.reduce((a,[k])=>a+Number(A[k]),0);
+ let cls,msg,btns;
+ if(s>=5){cls="ok";msg="Compra consciente. Você precisa, pode pagar e vai usar. A trava foi aberta.";btns='<button class="primary" onclick="step2()">Continuar</button>'}
+ else{cls=s>=3?"mid":"bad";msg=s>=3?"Vale pensar mais um pouco. Alguma resposta ficou em dúvida.":"Isso parece compra por impulso. Compras assim costumam virar devolução.";
+  btns='<button class="primary" onclick="repensar()">Guardar por 24 horas e repensar</button><button class="ghost" onclick="step2()">Quero continuar mesmo assim</button>'}
+ show(`<div class="lock">${s>=5?"🔓":"🔒"}</div><h2>Resultado da trava</h2><div class="res ${cls}">${msg}</div>`+btns+'<button class="ghost" onclick="step1()">Revisar respostas</button>');
+}
+function repensar(){stats.repensadas++;save();show('<h2>Boa decisão!</h2><p>Seus itens continuam no carrinho. Volte amanhã e responda de novo. Menos impulso significa menos devolução e menos resíduo.</p><button class="ghost" onclick="closeAll()">Fechar</button>')}
+
+function opts(g,name,cur){return Object.entries(g).map(([k,o])=>`<label class="opt"><input type="radio" name="${name}" value="${k}" ${cur==k?"checked":""} onchange="${name}='${k}';step2()"><span>${o.n}<br><b>${o.pr?"+ "+R(o.pr):"Grátis"}</b></span></label>`).join("")}
+function step2(){
+ show(`<h2>Logística Verde</h2><p>Escolha como seu pedido viaja.</p><fieldset><legend>Embalagem</legend>${opts(PACK,"pack",pack)}</fieldset><fieldset><legend>Frete</legend>${opts(SHIP,"ship",ship)}</fieldset>${co2box()}<button class="primary" onclick="step3()">Revisar pedido</button>`);
+}
+function logi(){return PACK[pack].co2+SHIP[ship].co2}
+function co2box(){const base=PACK.std.co2+SHIP.exp.co2,e=base-logi();return `<div class="res ${e>0?"ok":"mid"}">${e>0?"Você evita cerca de "+e.toFixed(1).replace(".",",")+" kg de CO₂ na logística em relação ao padrão.":"Esta combinação tem o maior impacto. Experimente embalagem sustentável e frete consolidado."}</div><p class="note">Valores estimados para fins de demonstração.</p>`}
+function step3(){
+ const t=sub()+PACK[pack].pr+SHIP[ship].pr;
+ show(`<h2>Resumo do pedido</h2>`+items().map(i=>`<div class="row"><span>${i.q}x ${i.n}</span><b>${R(i.p*i.q)}</b></div>`).join("")+
+ `<div class="row"><span>Embalagem</span><b>${R(PACK[pack].pr)}</b></div><div class="row"><span>Frete</span><b>${R(SHIP[ship].pr)}</b></div><p class="total">Total: ${R(t)}</p>${co2box()}<button class="primary" onclick="fim()">Confirmar pedido (simulado)</button><button class="ghost" onclick="step2()">Voltar</button>`);
+}
+function fim(){
+ const e=(PACK.std.co2+SHIP.exp.co2-logi()).toFixed(1).replace(".",",");
+ stats.conscientes++;cart={};A={};save();
+ show(`<div class="lock">🌍</div><h2>Pedido confirmado</h2><p>Obrigado por comprar com consciência! Este é um protótipo, então nada foi cobrado.</p><div class="res ok">Impacto estimado evitado na logística: ${e} kg de CO₂.</div><button class="primary" onclick="closeAll()">Voltar à loja</button>`);
+}
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeAll()});
+grid();upd();
+</script>
+</body>
+</html>
