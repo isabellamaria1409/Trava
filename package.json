@@ -1,0 +1,12 @@
+{
+  "name": "emarket-brasil",
+  "version": "1.0.0",
+  "description": "Protótipo de e-commerce com Trava da Necessidade e Logística Verde",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
